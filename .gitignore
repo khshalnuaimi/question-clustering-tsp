@@ -1,0 +1,38 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Environments
+.venv/
+venv/
+env/
+
+# Caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.cache/
+
+# Bring-your-own corpus / downloaded data (never committed)
+data/corpus/
+data/*.parquet
+data/*.csv
+data/*.json
+data/*.jsonl
+
+# Generated example figures (runtime output only).
+# Committed figures live in docs/assets/ and are tracked.
+examples/outputs/
+!docs/assets/
+
+# OS / editor cruft
+.DS_Store
+.idea/
+.vscode/

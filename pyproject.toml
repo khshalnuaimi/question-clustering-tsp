@@ -1,0 +1,87 @@
+[project]
+name = "question-clustering-tsp"
+version = "0.1.0"
+description = "Cluster and order semantically similar questions with sentence embeddings and combinatorial optimization (k-medoids + TSP)."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Khaled Alnuaimi" }]
+keywords = [
+    "nlp",
+    "sentence-embeddings",
+    "clustering",
+    "k-medoids",
+    "traveling-salesman",
+    "tsp",
+    "2-opt",
+    "combinatorial-optimization",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Linguistic",
+]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "scikit-learn>=1.4",
+]
+
+[project.optional-dependencies]
+# Real sentence embeddings. Without this extra the library falls back to a
+# deterministic hashing embedding so the demo still runs fully offline.
+embed = [
+    "sentence-transformers>=2.7",
+]
+# Figures for the bundled example (the 2D cluster scatter).
+viz = [
+    "matplotlib>=3.8",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+    "mypy>=1.10",
+    # Dev tooling lints/runs the examples and exercises the optional paths,
+    # so pull the optional extras in.
+    "question-clustering-tsp[embed,viz]",
+]
+
+[project.urls]
+Homepage = "https://github.com/khshalnuaimi/question-clustering-tsp"
+Repository = "https://github.com/khshalnuaimi/question-clustering-tsp"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/question_clustering"]
+# Ship the PEP 561 marker so downstream type checkers see the package as typed.
+artifacts = ["src/question_clustering/py.typed"]
+
+[tool.uv]
+package = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+src = ["src", "examples", "tests", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W"]
+
+[tool.mypy]
+# python_version is intentionally left unset so mypy infers it from the
+# interpreter running the checks. Optional third-party deps
+# (sentence-transformers, matplotlib) are gated and ignored for typing.
+files = ["src"]
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true

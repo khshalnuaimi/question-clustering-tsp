@@ -1,0 +1,70 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Clustering and ordering questions with embeddings and combinatorial optimization"
+abstract: >-
+  A clean-room Python toolkit for organizing a corpus of questions by semantic
+  similarity: sentence embeddings, k-medoids clustering with silhouette-based
+  model selection, and a from-scratch approximate traveling-salesman ordering
+  (multi-start nearest-neighbor construction plus 2-opt improvement) that
+  sequences each cluster along a short semantic tour.
+type: software
+authors:
+  - family-names: Alnuaimi
+    given-names: Khaled
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/khshalnuaimi/question-clustering-tsp"
+keywords:
+  - natural language processing
+  - sentence embeddings
+  - clustering
+  - k-medoids
+  - traveling salesman problem
+  - combinatorial optimization
+references:
+  - type: article
+    title: "A Method for Solving Traveling-Salesman Problems"
+    authors:
+      - family-names: Croes
+        given-names: "G. A."
+    journal: "Operations Research"
+    volume: 6
+    issue: 6
+    year: 1958
+    start: 791
+    end: 812
+    doi: "10.1287/opre.6.6.791"
+  - type: book
+    title: "Finding Groups in Data: An Introduction to Cluster Analysis"
+    authors:
+      - family-names: Kaufman
+        given-names: Leonard
+      - family-names: Rousseeuw
+        given-names: "Peter J."
+    publisher:
+      name: "Wiley"
+    year: 1990
+    doi: "10.1002/9780470316801"
+  - type: article
+    title: "Silhouettes: a graphical aid to the interpretation and validation of cluster analysis"
+    authors:
+      - family-names: Rousseeuw
+        given-names: "Peter J."
+    journal: "Journal of Computational and Applied Mathematics"
+    volume: 20
+    year: 1987
+    start: 53
+    end: 65
+    doi: "10.1016/0377-0427(87)90125-7"
+  - type: conference-paper
+    title: "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks"
+    authors:
+      - family-names: Reimers
+        given-names: Nils
+      - family-names: Gurevych
+        given-names: Iryna
+    collection-title: "Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)"
+    year: 2019
+    start: 3982
+    end: 3992
+    doi: "10.18653/v1/D19-1410"
